@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 data/processed/
 .DS_Store
+.pytest_cache/
