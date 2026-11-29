@@ -36,7 +36,7 @@ def test_leaking_column_is_dropped():
     assert "token_called_after_min" not in out.columns
 
 
-def test_typo_target_rows_are_removed():
+def test_typo_target_is_corrected_not_dropped():
     out, _ = clean_train(make_df(), PARAMS)
-    assert len(out) == 3
-    assert out["wait_min"].max() <= 300
+    assert len(out) == 4
+    assert out.loc[2, "wait_min"] == 70
