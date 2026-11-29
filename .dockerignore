@@ -13,3 +13,10 @@ tests
 mlruns
 mlartifacts
 mlflow.db
+mlflow.db-*
+.env
+.env.*
+.aws
+.codex
+.agents
+*.log
