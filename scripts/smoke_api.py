@@ -4,7 +4,7 @@ import argparse
 import json
 import math
 import time
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
@@ -43,7 +43,7 @@ def main():
             status, health = request_json(base + "/health")
             if status == 200 and health.get("status") == "ok":
                 break
-        except (URLError, TimeoutError):
+        except OSError:  # refused, reset or dropped while the server starts
             pass
         if time.monotonic() >= deadline:
             raise SystemExit("Health check failed; inspect the service startup logs.")

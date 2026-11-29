@@ -6,3 +6,4 @@ data/processed/
 .pytest_cache/
 mlruns/
 mlartifacts/
+G005_MP069/
