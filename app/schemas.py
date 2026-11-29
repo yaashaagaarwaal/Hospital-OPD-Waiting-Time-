@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class PredictRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     # Client rule 1: more than 150 patients ahead is impossible.
     patients_ahead: int = Field(..., ge=0, le=150)
@@ -19,4 +19,4 @@ class PredictRequest(BaseModel):
 
 
 class PredictResponse(BaseModel):
-    prediction: float
+    prediction: float = Field(..., allow_inf_nan=False)

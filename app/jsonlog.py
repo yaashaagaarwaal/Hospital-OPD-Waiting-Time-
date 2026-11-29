@@ -12,7 +12,7 @@ class JsonFormatter(logging.Formatter):
             "message": record.getMessage(),
         }
         entry.update(getattr(record, "fields", {}))
-        return json.dumps(entry)
+        return json.dumps(entry, allow_nan=False)
 
 
 def get_logger(name="opd.api"):
