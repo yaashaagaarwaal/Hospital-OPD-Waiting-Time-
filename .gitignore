@@ -4,3 +4,4 @@ __pycache__/
 data/processed/
 .DS_Store
 .pytest_cache/
+mlruns/
