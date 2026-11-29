@@ -37,22 +37,23 @@ tracking:
   experiment_name: opd-wait-time
   best_run_id: "bf91ea1c51bb408d887b7e23689dea2c"
   registered_model_name: opd-wait-time
-  champion_version: 1
+  champion_version: 2
 
+# Produced by `python -m opd.retrain` (full output in reports/monitoring.json).
 monitoring:
-  psi:
-    patients_ahead: null
-    doctors_on_duty: null
-    arrival_hour: null
-    avg_consult_min: null
-    lab_tests_pending: null
-    distance_km: null
-  most_drifted_feature: null
-  mae_by_group:
-    'Old Wing': null
-    'New Wing': null
-    'Annexe': null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+  psi:                     # cleaned train.csv vs later.csv, 10 bins
+    patients_ahead: 3.4576
+    doctors_on_duty: 0.0229
+    arrival_hour: 0.0080
+    avg_consult_min: 0.0302
+    lab_tests_pending: 0.0731
+    distance_km: 0.0130
+  most_drifted_feature: patients_ahead
+  mae_by_group:            # v1 on later.csv, per value of wing
+    'Old Wing': 18.78
+    'New Wing': 58.86
+    'Annexe': 12.56
+  worst_served_group: New Wing
+  mae_v1_on_check: 37.74   # last 30% of later.csv by date (90 rows, from 2026-08-13)
+  mae_v2_on_check: 17.33   # 54% lower than v1 (rule needs >= 15%)
+  decision: promote

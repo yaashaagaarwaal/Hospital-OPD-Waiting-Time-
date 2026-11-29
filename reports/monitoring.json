@@ -1,0 +1,27 @@
+{
+  "psi": {
+    "patients_ahead": 3.457619637338712,
+    "doctors_on_duty": 0.022901627948071917,
+    "arrival_hour": 0.008013155058526636,
+    "avg_consult_min": 0.030176623699318814,
+    "lab_tests_pending": 0.07309505477446064,
+    "distance_km": 0.012993589203487595
+  },
+  "most_drifted_feature": "patients_ahead",
+  "mae_by_group": {
+    "Annexe": 12.560443037974684,
+    "New Wing": 58.86224637681159,
+    "Old Wing": 18.78174698795181
+  },
+  "worst_served_group": "New Wing",
+  "check_rows": 90,
+  "check_from_date": "2026-08-13",
+  "mae_v1_on_check": 37.735,
+  "mae_v2_on_check": 17.330944444444444,
+  "improvement": 0.5407196384140865,
+  "decision": "promote",
+  "v1_run_id": "bf91ea1c51bb408d887b7e23689dea2c",
+  "v2_run_id": "68b48beaaa434de580b43baf428160cc",
+  "v2_version": 2,
+  "champion_version": 2
+}
