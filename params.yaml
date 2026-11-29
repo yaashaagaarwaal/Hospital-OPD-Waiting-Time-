@@ -7,3 +7,17 @@ target: wait_min
 typo_threshold: 300
 sentinel: -1
 leak_column: token_called_after_min
+
+model:
+  output: models/model.joblib
+  val_size: 0.2
+  random_state: 42
+  configs:
+    - {n_estimators: 50, max_depth: 5}
+    - {n_estimators: 100, max_depth: 10}
+    - {n_estimators: 200, max_depth: null}
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: opd-wait-time
+  registered_model_name: opd-wait-time
